@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Privacy Policy · ke1no3's Moderation Bot</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f7f4;color:#182c31;font:17px/1.65 system-ui,sans-serif}
@@ -26,19 +26,27 @@ button:hover,.go:hover{background:#103b36}
 #note{font-size:14px;margin:10px 0 0;color:#993015}.go{display:inline-block;padding:10px 14px;border-radius:8px;text-decoration:none}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 </style></head>
-<body><header><strong><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#125d4f"/><circle cx="17" cy="17" r="9" stroke="#dffadd" stroke-width="2.5"/><path d="m13 17 3 3 6-6m2 10 5 5" stroke="#dffadd" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></svg>ke1no3's Moderation Bot</strong><nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header>
-<main><small>Server policies · Version 1.0</small><h1>Privacy Policy</h1>
-<p class="lead">ke1no3's Moderation Bot helps a Discord server operator review accounts flagged by a third-party moderation bot and manage server roles. The operator runs the bot on their own computer when needed.</p>
+<body><header><strong><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#125d4f"/><circle cx="17" cy="17" r="9" stroke="#dffadd" stroke-width="2.6"/><path d="m13 17 3 3 6-6m2 10 5 5" stroke="#dffadd" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg>ke1no3's Moderation Bot</strong><nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header>
+<main><small>Server policies · Version 2.6</small><h1>Privacy Policy</h1>
+<p class="lead">One authorized operator runs this private bot on a personal computer to manage roles, check activity, kick members and manage bans in one Discord server.</p>
 <h2>What the bot reads</h2>
-<p>The operator selects a report from the third-party moderation bot. ke1no3's Moderation Bot reads the number of matches, page details and Discord user IDs in that report. It can also check the author IDs and timestamps of visible messages in two designated text channels to identify which listed accounts posted in the past 30 days. The activity check does not determine who receives a role change.</p>
-<p>Discord may deliver message content and other event data from channels the bot can see. The bot does not save message bodies, attachments, Roblox identifiers or complete copies of reports embedded in Discord messages. It reads member roles and channel permissions to check and apply role changes.</p>
-<h2>What the operator keeps</h2>
-<p>The bot stores scan, server, channel, message and user identifiers, scan times, counts, last message times, role IDs, restore records and operation results in a private database on the operator’s computer. The configuration includes Discord IDs for the authorized operator, ke1no3's Moderation Bot, the third-party moderation bot, the designated channels and the restricted role.</p>
-<p>Scan records and role snapshots expire 30 days after capture begins. Cleanup runs at startup and hourly while the bot is running and idle. If offline or busy, deletion waits for the next cleanup. The operator can erase a scan earlier. Deleting records does not reverse role changes.</p>
-<h2>Who can access the data</h2>
-<p>Only the configured operator can request reports or changes through this bot. Reports are sent privately through Discord. The operator is responsible for keeping downloaded reports and backups secure and deleting them when no longer needed. These copies are outside automatic cleanup.</p>
-<p>Discord processes messages, attachments and audit logs under its <a href="https://discord.com/privacy">privacy policy</a>. The third-party moderation bot operates independently. ke1no3's Moderation Bot does not share activity records with that service, sell data or use it for advertising.</p>
-<h2>Questions and requests</h2>
-<p>Message <strong>@ke1no3</strong> on Discord to request access, correction or deletion, or to contest a moderation action. Include your Discord user ID and the server name. Never send credentials. The operator may need to verify ownership of the account.</p>
+<p>The operator provides Discord user IDs through commands, forms or uploaded text files. Existing scans from earlier versions can include IDs, match counts, page numbers and server, channel and message IDs from third-party reports. Version 2.6 does not request privileged Gateway intents or monitor message edits. It cannot capture new reports from other bots.</p>
+<p>For an optional activity check, the bot retrieves up to 30 days of available message history from two configured text channels. It compares author IDs against the selected list or saved scan and checks timestamps and message types. It records message counts and the latest qualifying message time for matching accounts. It excludes webhooks and system messages. It does not analyze the text of members’ conversations for this check.</p>
+<p>The bot does not archive conversation text, whole embeds, Roblox identifiers or copies of uploaded files. It can read IDs provided by the operator through commands, private forms and text files. It checks current membership, roles, channel permissions and moderation protections as needed.</p>
+<h2>How the operator uses the results</h2>
+<p>The operator can review an individual or create a list from an existing scan, accounts with or without recorded activity, or manually supplied IDs. A match does not establish wrongdoing. An activity result covers only the two checked channels. The bot requires operator confirmation for role changes, kicks, bans and unbans. It can also check current restrictions and restore eligible roles from a backup.</p>
+<h2>Storage and deletion</h2>
+<p>Records are kept outside Discord in a local SQLite database. The operator’s configuration also stores server, application, operator, channel and role IDs and any protected IDs. The bot has no automatic per-member opt-out. Contact the operator below about your data.</p>
+<ul>
+<li>Scans and linked activity results expire 30 days after scan creation. Checking a compiled list creates a separate scan when the check completes. Compiled lists are independent copies that expire 30 days after creation.</li>
+<li>Operation logs include user IDs, action, source, timestamps and results. They expire 90 days after the last operation update.</li>
+<li>Backups for active or uncertain restrictions contain original and expected role IDs, the operation reference, time and status. They have no automatic expiry. The bot removes a backup after a successful full unrestriction or explicit deletion. Restoring only protected roles keeps the backup.</li>
+<li>The latest live role check is available in memory for up to 30 minutes after it finishes. A new background job, record deletion or restart clears it sooner.</li>
+</ul>
+<p>The bot checks for expired database records at startup and hourly while online and idle. If offline or busy, cleanup waits until the next opportunity. Deleting one record does not erase independent copies, lift a ban or change a role. Reports downloaded by the operator and manual backups are outside automatic cleanup. The operator is responsible for securing these copies and deleting data promptly when it is no longer needed or a valid deletion request applies.</p>
+<h2>Who receives information</h2>
+<p>Only the configured operator can run commands and request private Discord reports, including CSV and text files. Discord processes commands, reports, role changes, kicks, bans and audit reasons under its <a href="https://discord.com/privacy">Privacy Policy</a>. Moderation actions may be visible to server members or administrators. The bot does not sell data, use it for advertising or train AI models.</p>
+<h2>Questions, corrections and deletion</h2>
+<p>Message <strong>@ke1no3</strong> on Discord to ask about your data, request access, correction or deletion, report misuse or appeal a moderation decision. Include the server name and your Discord user ID. The operator may need to verify account ownership. Never send a password or token. A deletion request is separate from a moderation appeal.</p>
 </main>
-<footer>Independent Discord moderation tool<span>ke1no3's Moderation Bot &nbsp; / &nbsp; v1.0</span></footer></body></html>
+<footer>Independent Discord moderation tool<span>ke1no3's Moderation Bot &nbsp; / &nbsp; v2.6</span></footer></body></html>
